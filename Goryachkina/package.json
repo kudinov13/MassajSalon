@@ -1,0 +1,18 @@
+{
+  "name": "massage-salon-server",
+  "version": "1.0.0",
+  "description": "Сервер для массажного салона с курсами самомассажа",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "massage",
+    "salon",
+    "courses",
+    "nodejs"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

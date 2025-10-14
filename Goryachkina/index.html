@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Массажный салон "Коосмо"</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        h1 {
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 1.2rem;
+        }
+
+        .tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            color: #4a5568;
+        }
+
+        .tab.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .tab:hover:not(.active) {
+            background: #e2e8f0;
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 0.5rem 0;
+        }
+
+        .duration {
+            color: #718096;
+            font-style: italic;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #4a5568;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+        }
+
+        .btn:disabled {
+            background: #a0aec0;
+            cursor: not-allowed;
+        }
+
+        .message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .message.success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        .message.error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #feb2b2;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #718096;
+        }
+
+        .appointment-list {
+            margin-top: 2rem;
+        }
+
+        .appointment-item {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #48bb78;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Массажный салон "Коосмо"</h1>
+            <p class="subtitle">Профессиональный массаж и курсы самомассажа</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showSection('services')">Услуги</button>
+            <button class="tab" onclick="showSection('courses')">Курсы</button>
+            <button class="tab" onclick="showSection('appointment')">Запись</button>
+            <button class="tab" onclick="showSection('appointments-list')">Мои записи</button>
+        </div>
+
+        <!-- Секция услуг -->
+        <div id="services" class="content-section active">
+            <h2>Наши услуги</h2>
+            <div id="services-list" class="grid">
+                <div class="loading">Загрузка услуг...</div>
+            </div>
+        </div>
+
+        <!-- Секция курсов -->
+        <div id="courses" class="content-section">
+            <h2>Курсы самомассажа</h2>
+            <div id="courses-list" class="grid">
+                <div class="loading">Загрузка курсов...</div>
+            </div>
+        </div>
+
+        <!-- Секция записи -->
+        <div id="appointment" class="content-section">
+            <h2>Запись на услугу</h2>
+            <form id="appointment-form">
+                <div class="form-group">
+                    <label for="clientName">Имя:</label>
+                    <input type="text" id="clientName" name="clientName" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Телефон:</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceType">Тип услуги:</label>
+                    <select id="serviceType" name="serviceType" required>
+                        <option value="">Выберите услугу</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date">Дата:</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="time">Время:</label>
+                    <input type="time" id="time" name="time" required>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Примечания:</label>
+                    <textarea id="notes" name="notes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn">Записаться</button>
+            </form>
+            <div id="appointment-message"></div>
+        </div>
+
+        <!-- Секция списка записей -->
+        <div id="appointments-list" class="content-section">
+            <h2>Мои записи</h2>
+            <button class="btn" onclick="loadAppointments()">Обновить список</button>
+            <div id="appointments-container" class="appointment-list">
+                <div class="loading">Нажмите "Обновить список" для загрузки записей</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000/api';
+        
+        // Управление вкладками
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (sectionId === 'services') loadServices();
+            if (sectionId === 'courses') loadCourses();
+            if (sectionId === 'appointments-list') loadAppointments();
+        }
+
+        // Загрузка услуг
+        async function loadServices() {
+            try {
+                const response = await fetch(`${API_BASE}/services`);
+                if (!response.ok) throw new Error(`Ошибка: ${response.status}`);
+                
+                const services = await response.json();
+                const container = document.getElementById('services-list');
+                
+                container.innerHTML = services.map(service => `
+                    <div class="card">
+                        <h3>${service.name}</h3>
+                        <div class="price">${service.price} руб.</div>
+                        <div class="duration">Длительность: ${service.duration} мин.</div>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                showMessage('services-list', `Ошибка загрузки услуг: ${error.message}`, 'error');
+            }
+        }
+
+        // Загрузка курсов
+        async function loadCourses() {
+            try {
+                const response = await fetch(`${API_BASE}/courses`);
+                if (!response.ok) throw new Error(`Ошибка: ${response.status}`);
+                
+                const courses = await response.json();
+                const container = document.getElementById('courses-list');
+                
+                container.innerHTML = courses.map(course => `
+                    <div class="card">
+                        <h3>${course.name}</h3>
+                        <div class="price">${course.price} руб.</div>
+                        <div class="duration">${course.duration} • ${course.level}</div>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                showMessage('courses-list', `Ошибка загрузки курсов: ${error.message}`, 'error');
+            }
+        }
+
+        // Загрузка записей
+        async function loadAppointments() {
+            try {
+                const response = await fetch(`${API_BASE}/appointments`);
+                if (!response.ok) throw new Error(`Ошибка: ${response.status}`);
+                
+                const appointments = await response.json();
+                const container = document.getElementById('appointments-container');
+                
+                if (appointments.length === 0) {
+                    container.innerHTML = '<div class="message">Записей пока нет</div>';
+                    return;
+                }
+                
+                container.innerHTML = appointments.map(appointment => `
+                    <div class="appointment-item">
+                        <h3>${appointment.clientName}</h3>
+                        <p><strong>Услуга:</strong> ${appointment.serviceType}</p>
+                        <p><strong>Дата:</strong> ${appointment.date} в ${appointment.time}</p>
+                        <p><strong>Телефон:</strong> ${appointment.phone}</p>
+                        <p><strong>Email:</strong> ${appointment.email}</p>
+                        ${appointment.notes ? `<p><strong>Примечания:</strong> ${appointment.notes}</p>` : ''}
+                        <p><small>Создано: ${new Date(appointment.createdAt).toLocaleString()}</small></p>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                showMessage('appointments-container', `Ошибка загрузки записей: ${error.message}`, 'error');
+            }
+        }
+
+        // Отправка формы записи
+        document.getElementById('appointment-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const appointmentData = {
+                clientName: formData.get('clientName'),
+                phone: formData.get('phone'),
+                email: formData.get('email'),
+                serviceType: formData.get('serviceType'),
+                date: formData.get('date'),
+                time: formData.get('time'),
+                notes: formData.get('notes')
+            };
+            
+            try {
+                const response = await fetch(`${API_BASE}/appointments`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(appointmentData)
+                });
+                
+                if (!response.ok) throw new Error(`Ошибка сервера: ${response.status}`);
+                
+                const result = await response.json();
+                showMessage('appointment-message', 'Запись успешно создана!', 'success');
+                e.target.reset();
+                
+            } catch (error) {
+                showMessage('appointment-message', `Ошибка создания записи: ${error.message}`, 'error');
+            }
+        });
+
+        // Показать сообщение
+        function showMessage(containerId, message, type) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = `<div class="message ${type}">${message}</div>`;
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    container.innerHTML = '';
+                }, 3000);
+            }
+        }
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            loadServices();
+            loadCourses();
+            
+            // Заполняем select услугами
+            fetch(`${API_BASE}/services`)
+                .then(response => response.json())
+                .then(services => {
+                    const select = document.getElementById('serviceType');
+                    select.innerHTML = '<option value="">Выберите услугу</option>' +
+                        services.map(service => 
+                            `<option value="${service.name}">${service.name} - ${service.price} руб.</option>`
+                        ).join('');
+                });
+            
+            // Устанавливаем минимальную дату как сегодня
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').min = today;
+        });
+    </script>
+</body>
+</html>
