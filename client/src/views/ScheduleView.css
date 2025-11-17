@@ -1,0 +1,165 @@
+.schedule-view {
+  padding: 40px 0;
+}
+
+.schedule-view h1 {
+  text-align: center;
+  color: #5d4037;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+}
+
+.schedule-intro {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 50px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #666;
+}
+
+.webinars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.webinar-card {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  border-left: 5px solid #689f38;
+}
+
+.webinar-header {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.webinar-header h3 {
+  color: #5d4037;
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.webinar-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.webinar-date,
+.webinar-duration {
+  background: #f1f8e9;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: #689f38;
+  font-weight: 500;
+}
+
+.webinar-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.webinar-topics h4 {
+  color: #5d4037;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+}
+
+.webinar-topics ul {
+  padding-left: 20px;
+}
+
+.webinar-topics li {
+  margin-bottom: 8px;
+  color: #555;
+  line-height: 1.5;
+}
+
+.webinar-specialist {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.webinar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.schedule-info {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  margin-top: 40px;
+}
+
+.schedule-info h3 {
+  text-align: center;
+  color: #5d4037;
+  margin-bottom: 30px;
+  font-size: 1.5rem;
+}
+
+.info-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+}
+
+.step {
+  text-align: center;
+  padding: 20px;
+}
+
+.step-number {
+  width: 50px;
+  height: 50px;
+  background: #689f38;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.step p {
+  color: #666;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .webinar-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .webinar-meta {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .info-steps {
+    grid-template-columns: 1fr;
+  }
+  
+  .webinar-card {
+    padding: 20px;
+  }
+}

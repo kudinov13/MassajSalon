@@ -1,0 +1,47 @@
+{
+  "name": "harmony-spa",
+  "version": "1.0.0",
+  "description": "Harmony Spa - оздоровительный центр гармонии тела и души",
+  "main": "index.js",
+  "scripts": {
+    "install:client": "cd client && npm install",
+    "install:server": "cd server && npm install",
+    "start:client": "cd client && npm start",
+    "start:server": "cd server && npm start",
+    "build:client": "cd client && npm run build",
+    "build:server": "cd server && npm run build",
+    "test:client": "cd client && npm test",
+    "test:server": "cd server && npm test",
+    "start": "concurrently --kill-others \"npm run start:server\" \"npm run start:client\"",
+    "build": "concurrently \"npm run build:server\" \"npm run build:client\"",
+    "test": "concurrently \"npm run test:server\" \"npm run test:client\"",
+    "dev": "concurrently --kill-others \"npm run start:server\" \"npm run start:client\"",
+    "postinstall": "concurrently \"npm run install:server\" \"npm run install:client\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/harmony-spa.git"
+  },
+  "keywords": [
+    "spa",
+    "massage",
+    "wellness",
+    "health",
+    "therapy",
+    "psychology",
+    "diagnostics"
+  ],
+  "author": "Harmony Spa Team",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/your-username/harmony-spa/issues"
+  },
+  "homepage": "https://github.com/your-username/harmony-spa#readme",
+  "devDependencies": {
+    "concurrently": "^7.5.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}

@@ -1,0 +1,9 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Disallow:
+
+# Разрешаем индексацию всех страниц
+Allow: /
+
+# Sitemap
+Sitemap: https://harmony-spa.ru/sitemap.xml

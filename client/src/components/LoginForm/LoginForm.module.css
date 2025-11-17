@@ -1,0 +1,82 @@
+.loginForm {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 30px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.loginForm h3 {
+  text-align: center;
+  color: #5d4037;
+  margin-bottom: 25px;
+  font-size: 1.5rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #5d4037;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.input {
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #689f38;
+}
+
+.error {
+  color: #d32f2f;
+  font-size: 0.9rem;
+  margin-top: 5px;
+  padding: 8px 12px;
+  background: #ffebee;
+  border-radius: 5px;
+  border-left: 3px solid #d32f2f;
+}
+
+.submitButton {
+  background: #689f38;
+  color: white;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 10px;
+}
+
+.submitButton:hover {
+  background: #558b2f;
+}
+
+@media (max-width: 480px) {
+  .loginForm {
+    margin: 20px;
+    padding: 20px;
+  }
+}
