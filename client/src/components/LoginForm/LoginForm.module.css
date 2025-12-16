@@ -1,23 +1,50 @@
 .loginForm {
-  max-width: 400px;
+  max-width: 450px;
   margin: 0 auto;
-  padding: 30px;
+  padding: 35px;
   background: white;
   border-radius: 15px;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
 }
 
 .loginForm h3 {
   text-align: center;
   color: #5d4037;
   margin-bottom: 25px;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.adminHint {
+  background: #f1f8e9;
+  border: 2px solid #689f38;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.adminBadge {
+  display: inline-block;
+  background: #689f38;
+  color: white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.adminHint p {
+  color: #5d4037;
+  margin: 0;
+  font-size: 0.9rem;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 25px;
 }
 
 .formGroup {
@@ -32,51 +59,135 @@
   color: #5d4037;
   font-weight: 500;
   margin-bottom: 5px;
+  font-size: 0.95rem;
 }
 
 .input {
-  padding: 12px 15px;
+  padding: 14px 16px;
   border: 2px solid #e0e0e0;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 1rem;
-  transition: border-color 0.3s ease;
+  transition: all 0.3s ease;
+  background: #fafafa;
 }
 
 .input:focus {
   outline: none;
   border-color: #689f38;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(104, 159, 56, 0.1);
+}
+
+.input:hover {
+  border-color: #bdbdbd;
 }
 
 .error {
   color: #d32f2f;
-  font-size: 0.9rem;
-  margin-top: 5px;
+  font-size: 0.85rem;
+  margin-top: 8px;
   padding: 8px 12px;
   background: #ffebee;
-  border-radius: 5px;
+  border-radius: 6px;
   border-left: 3px solid #d32f2f;
 }
 
 .submitButton {
   background: #689f38;
   color: white;
-  padding: 15px;
+  padding: 16px;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.3s ease;
+  transition: all 0.3s ease;
   margin-top: 10px;
+  width: 100%;
 }
 
 .submitButton:hover {
   background: #558b2f;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.submitButton:active {
+  transform: translateY(0);
+}
+
+.adminSubmit {
+  background: #d32f2f;
+}
+
+.adminSubmit:hover {
+  background: #b71c1c;
+}
+
+.demoButtons {
+  margin-top: 25px;
+  padding-top: 25px;
+  border-top: 1px solid #e0e0e0;
+  text-align: center;
+}
+
+.demoButton {
+  background: transparent;
+  color: #689f38;
+  border: 2px solid #689f38;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.demoButton:hover {
+  background: #689f38;
+  color: white;
+}
+
+.demoHint {
+  color: #666;
+  font-size: 0.8rem;
+  margin-top: 8px;
+}
+
+.helpText {
+  text-align: center;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e0e0e0;
+  color: #666;
+}
+
+.helpText a {
+  color: #689f38;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.helpText a:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 480px) {
   .loginForm {
     margin: 20px;
-    padding: 20px;
+    padding: 25px;
+  }
+  
+  .loginForm h3 {
+    font-size: 1.4rem;
+  }
+  
+  .input {
+    padding: 12px 14px;
+  }
+  
+  .submitButton {
+    padding: 14px;
   }
 }

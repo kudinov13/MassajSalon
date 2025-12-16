@@ -39,6 +39,7 @@ body {
 .auth-buttons {
   display: flex;
   gap: 10px;
+  align-items: center;
 }
 
 .auth-btn {
@@ -48,11 +49,23 @@ body {
   border: 1px solid white;
   border-radius: 20px;
   transition: all 0.3s ease;
+  white-space: nowrap;
 }
 
 .auth-btn:hover {
   background: white;
   color: #8d6e63;
+}
+
+/* Специальная кнопка для админа в хедере */
+.admin-btn {
+  background: #d32f2f;
+  border-color: #d32f2f;
+}
+
+.admin-btn:hover {
+  background: white;
+  color: #d32f2f;
 }
 
 .user-menu {
@@ -81,6 +94,8 @@ body {
   background: #a1887f;
   padding: 15px 0;
   box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  position: relative;
+  z-index: 1000;
 }
 
 .main-nav .container {
@@ -101,6 +116,9 @@ body {
   list-style: none;
   gap: 30px;
   align-items: center;
+  flex: 1;
+  margin: 0 40px;
+  justify-content: center;
 }
 
 .nav-menu a {
@@ -109,7 +127,9 @@ body {
   font-weight: 500;
   transition: color 0.3s ease;
   padding: 10px 0;
+  white-space: nowrap;
 }
+
 
 .nav-menu a:hover {
   color: #d7ccc8;
@@ -133,7 +153,7 @@ body {
   visibility: hidden;
   transform: translateY(-10px);
   transition: all 0.3s ease;
-  z-index: 1000;
+  z-index: 1100;
 }
 
 .nav-item.dropdown:hover .dropdown-menu {
@@ -169,6 +189,8 @@ body {
   text-decoration: none;
   font-weight: bold;
   transition: all 0.3s ease;
+  white-space: nowrap;
+  margin-left: auto;
 }
 
 .appointment-btn:hover {
@@ -179,8 +201,9 @@ body {
 
 /* Основной контент */
 .main-content {
-  min-height: calc(100vh - 200px);
-  padding: 40px 0;
+  position: relative;
+  z-index: 1;
+  min-height: 70vh;
 }
 
 /* Футер */
@@ -228,10 +251,38 @@ body {
 }
 
 /* Адаптивность */
+@media (max-width: 1024px) {
+  .nav-menu {
+    gap: 15px;
+    margin: 0 20px;
+  }
+  
+  .nav-menu a {
+    font-size: 0.9rem;
+    padding: 8px 0;
+  }
+}
+
 @media (max-width: 768px) {
   .header-top .container {
     flex-direction: column;
     gap: 10px;
+  }
+  
+  .contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: center;
+  }
+  
+  .contacts span {
+    margin-right: 0;
+  }
+  
+  .auth-buttons {
+    flex-direction: column;
+    gap: 8px;
   }
   
   .main-nav .container {
@@ -241,8 +292,15 @@ body {
   
   .nav-menu {
     flex-direction: column;
-    gap: 15px;
+    gap: 10px;
     text-align: center;
+    margin: 0;
+  }
+  
+  .appointment-btn {
+    margin-left: 0;
+    margin-top: 10px;
+    order: 3;
   }
   
   .footer-content {

@@ -1,3 +1,4 @@
+// components/LoginForm/LoginForm.tsx - обновленный
 import React, { FormEvent, useState } from "react";
 import styles from "./LoginForm.module.css";
 
@@ -29,7 +30,7 @@ const LoginForm: React.FC<FormProps> = ({ onSubmit }) => {
     };
 
     if (formData.login.length === 0) {
-      newErrors.login = "Логин не может быть пустым.";
+      newErrors.login = "Email или логин не может быть пустым.";
       result = false;
     }
 
@@ -70,13 +71,13 @@ const LoginForm: React.FC<FormProps> = ({ onSubmit }) => {
       <form onSubmit={handleSubmit} className={styles.form}>
         <div className={styles.formGroup}>
           <label className={styles.label}>
-            Логин:
+            Email или логин:
             <input 
               type="text" 
               value={formData.login} 
               onChange={handleChange('login')}
               className={styles.input}
-              placeholder="Введите ваш логин"
+              placeholder="Введите email или логин"
             />
           </label>
           {errors.login && <div className={styles.error}>{errors.login}</div>}

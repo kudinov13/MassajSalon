@@ -1,7 +1,8 @@
+// routes/auth.js
 const express = require('express');
 const md5 = require('md5');
 const authRouter = express.Router();
-const {getUserByLogin, addUser} = require("../db/users");
+const {getUserByLogin, addUser, getUserById} = require("../db/users");
 const {addToken, getUserIdByToken, deleteByToken} = require("../db/tokens");
 
 const COOKIE_NAME = "token";
@@ -21,8 +22,13 @@ authRouter.post("/register", async (req, res) => {
             });
         }
 
-        // Создаем пользователя через addUser (правильно передаем параметры)
-        const newUser = await addUser(login, password, { name, email, phone });
+        // Все новые пользователи регистрируются как 'client'
+        const newUser = await addUser(login, password, { 
+            name, 
+            email, 
+            phone,
+            role: 'client' 
+        });
 
         console.log('Пользователь создан:', newUser);
 
@@ -39,17 +45,39 @@ authRouter.post("/register", async (req, res) => {
 });
 
 // Вход в систему
+// routes/auth.js - исправленный метод входа
 authRouter.post("/", async (req, res) => {
     try {
-        const user = await getUserByLogin(req.body.login);
-
-        if (!user) {
-            return res.status(404).json({
-                message: "Такой пользователь не найден"
+        const { login, email, password } = req.body;
+        
+        // Принимаем и login, и email
+        const identifier = login || email;
+        
+        if (!identifier || !password) {
+            return res.status(400).json({
+                message: "Логин/Email и пароль обязательны"
             });
         }
 
-        if (user.password !== md5(req.body.password)) {
+        // Ищем пользователя по логину или email
+        const user = await getUserByLogin(identifier);
+        
+        // Если не нашли по логину, пробуем найти по email
+        if (!user) {
+            const db = require("../db/db").getDb();
+            user = await db.get(
+                "SELECT * FROM users WHERE email = ?", 
+                identifier
+            );
+        }
+
+        if (!user) {
+            return res.status(404).json({
+                message: "Пользователь не найден"
+            });
+        }
+
+        if (user.password !== md5(password)) {
             return res.status(400).json({
                 message: "Пароль неверный"
             });
@@ -63,19 +91,66 @@ authRouter.post("/", async (req, res) => {
             secure: process.env.NODE_ENV === 'production'
         });
 
+        // Формируем ответ с данными пользователя
+        const userResponse = {
+            id: user.id,
+            login: user.login,
+            name: user.name,
+            email: user.email,
+            phone: user.phone,
+            role: user.role || 'client'
+        };
+
         res.status(200).json({
             ok: true,
             message: "Вход выполнен успешно",
-            user: {
-                id: user.id,
-                login: user.login,
-                name: user.name
-            }
+            user: userResponse
         });
     } catch (error) {
         console.error('Ошибка входа:', error);
         res.status(500).json({ 
             message: 'Ошибка сервера' 
+        });
+    }
+});
+
+// Получить информацию о текущем пользователе
+authRouter.get("/me", async (req, res) => {
+    const token = req.cookies.token;
+    const userId = await getUserIdByToken(token);
+    
+    if (!userId) {
+        return res.status(401).json({ 
+            authenticated: false,
+            message: "Пользователь не авторизован"
+        });
+    }
+
+    try {
+        const user = await getUserById(userId);
+        
+        if (!user) {
+            return res.status(404).json({
+                authenticated: false,
+                message: "Пользователь не найден"
+            });
+        }
+        
+        res.status(200).json({
+            authenticated: true,
+            user: {
+                id: user.id,
+                login: user.login,
+                name: user.name,
+                email: user.email,
+                phone: user.phone,
+                role: user.role || 'client'
+            }
+        });
+    } catch (error) {
+        res.status(500).json({ 
+            message: 'Ошибка сервера',
+            error: error.message 
         });
     }
 });

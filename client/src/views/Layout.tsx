@@ -7,19 +7,23 @@ const Layout = () => {
   const navigate = useNavigate();
   const [isLoggedIn, setIsLoggedIn] = React.useState(false);
   const [user, setUser] = React.useState<any>(null);
+  const [userRole, setUserRole] = React.useState<string>('');
 
   React.useEffect(() => {
     checkAuth();
   }, []);
+  
 
   const checkAuth = async () => {
     try {
       const userData = await API.user.getCurrentUser();
       setUser(userData);
       setIsLoggedIn(true);
+      setUserRole(userData.role || 'client'); // Добавляем получение роли
     } catch (error) {
       setIsLoggedIn(false);
       setUser(null);
+      setUserRole('');
     }
   };
 
@@ -28,6 +32,7 @@ const Layout = () => {
       await API.auth.logout();
       setIsLoggedIn(false);
       setUser(null);
+      setUserRole('');
       navigate('/');
     } catch (error) {
       console.error('Ошибка при выходе:', error);
@@ -48,6 +53,11 @@ const Layout = () => {
               {isLoggedIn ? (
                 <div className="user-menu">
                   <span>Добро пожаловать, {user?.name}</span>
+                  {userRole === 'admin' && (
+                    <Link to="/admin" className="auth-btn admin-btn">
+                      ⚙️ Админ-панель
+                    </Link>
+                  )}
                   <button onClick={handleLogout} className="logout-btn">Выйти</button>
                 </div>
               ) : (
@@ -85,6 +95,7 @@ const Layout = () => {
               <li><Link to="/psychology">Психология</Link></li>
               <li><Link to="/schedule">Расписание</Link></li>
               <li><Link to="/shop">Магазин</Link></li>
+              
             </ul>
 
             <Link to="/appointment" className="appointment-btn">

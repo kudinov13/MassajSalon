@@ -7,6 +7,7 @@ export type User = {
   name: string;
   email: string;
   phone: string;
+  role: 'client' | 'manager' | 'admin';
   created_at: string;
 };
 

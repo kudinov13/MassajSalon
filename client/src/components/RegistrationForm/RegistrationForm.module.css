@@ -1,7 +1,8 @@
+/* components/RegistrationForm/RegistrationForm.module.css */
 .registrationForm {
   max-width: 500px;
   margin: 0 auto;
-  padding: 30px;
+  padding: 35px;
   background: white;
   border-radius: 15px;
   box-shadow: 0 5px 20px rgba(0,0,0,0.1);
@@ -77,6 +78,6 @@
 @media (max-width: 480px) {
   .registrationForm {
     margin: 20px;
-    padding: 20px;
+    padding: 25px;
   }
 }

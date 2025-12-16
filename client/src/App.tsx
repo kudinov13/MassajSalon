@@ -19,6 +19,7 @@ import PsychologyView from "./views/PsychologyView";
 import ShopView from "./views/ShopView";
 import ScheduleView from "./views/ScheduleView";
 import AnalyticsView from "./views/AnalyticsView";
+import AdminView from './views/AdminView';
 
 // Заглушки для остальных диагностик
 const TongueDiagnostic = () => <div>Диагностика языка - в разработке</div>;
@@ -33,6 +34,7 @@ function App() {
         <Route path='/login' element={<LoginView/>} />
         <Route path='/registration' element={<RegistrationView/>} />
         <Route path='/courses' element={<CoursesView/>} />
+        <Route path="/admin" element={<AdminView />} />
         
         {/* Диагностика */}
         <Route path='/diagnostics' element={<DiagnosticsView/>}>

@@ -1,82 +1,76 @@
-import { FormEvent, useState } from "react";
-import styles from "./RegistrationForm.module.css"
+// components/RegistrationForm/RegistrationForm.tsx
+import React, { FormEvent, useState } from "react";
+import styles from "./RegistrationForm.module.css";
 
 export type RegistrationFormData = {
   login: string;
   password: string;
+  confirmPassword: string;
   name: string;
   email: string;
   phone: string;
 }
 
 type FormProps = {
-  onSubmit: (data: RegistrationFormData) => void;
+  onSubmit: (data: Omit<RegistrationFormData, 'confirmPassword'>) => void;
 }
 
-export default function RegistrationForm({onSubmit}: FormProps) {
-  const [formData, setFormData] = useState({
+const RegistrationForm: React.FC<FormProps> = ({ onSubmit }) => {
+  const [formData, setFormData] = useState<RegistrationFormData>({
     login: "",
     password: "",
+    confirmPassword: "",
     name: "",
     email: "",
     phone: ""
   });
   
-  const [errors, setErrors] = useState({
-    login: "",
-    password: "",
-    name: "",
-    email: "",
-    phone: ""
-  });
+  const [errors, setErrors] = useState<Partial<RegistrationFormData>>({});
 
   const isValid = (): boolean => {
     let result = true;
-    const newErrors = {
-      login: "",
-      password: "",
-      name: "",
-      email: "",
-      phone: ""
-    };
+    const newErrors: Partial<RegistrationFormData> = {};
 
-    // Валидация логина
-    if (!/^([a-z0-9]{6,20})$/.test(formData.login)) {
-      newErrors.login = "Логин должен содержать от 6 до 20 символов латинского алфавита и цифры.";
-      result = false;
-    }
-
+    // Проверка логина
     if (formData.login.length === 0) {
       newErrors.login = "Логин не может быть пустым.";
       result = false;
+    } else if (formData.login.length < 3) {
+      newErrors.login = "Логин должен быть не менее 3 символов.";
+      result = false;
     }
 
-    // Валидация пароля
+    // Проверка email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (formData.email.length === 0) {
+      newErrors.email = "Email не может быть пустым.";
+      result = false;
+    } else if (!emailRegex.test(formData.email)) {
+      newErrors.email = "Введите корректный email.";
+      result = false;
+    }
+
+    // Проверка пароля
     if (formData.password.length === 0) {
       newErrors.password = "Пароль не может быть пустым.";
       result = false;
-    }
-
-    if (formData.password.length < 6) {
-      newErrors.password = "Пароль должен содержать минимум 6 символов.";
+    } else if (formData.password.length < 6) {
+      newErrors.password = "Пароль должен быть не менее 6 символов.";
       result = false;
     }
 
-    // Валидация имени
+    // Проверка подтверждения пароля
+    if (formData.confirmPassword.length === 0) {
+      newErrors.confirmPassword = "Подтвердите пароль.";
+      result = false;
+    } else if (formData.password !== formData.confirmPassword) {
+      newErrors.confirmPassword = "Пароли не совпадают.";
+      result = false;
+    }
+
+    // Проверка имени
     if (formData.name.length === 0) {
       newErrors.name = "Имя не может быть пустым.";
-      result = false;
-    }
-
-    // Валидация email
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = "Введите корректный email адрес.";
-      result = false;
-    }
-
-    // Валидация телефона
-    if (!/^\+?[78][-\(]?\d{3}\)?-?\d{3}-?\d{2}-?\d{2}$/.test(formData.phone)) {
-      newErrors.phone = "Введите корректный номер телефона.";
       result = false;
     }
 
@@ -84,25 +78,28 @@ export default function RegistrationForm({onSubmit}: FormProps) {
     return result;
   };
 
-  const handleChange = (field: keyof typeof formData) => (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [field]: e.target.value
-    }));
-    // Очищаем ошибку при вводе
-    if (errors[field]) {
-      setErrors(prev => ({
+  const handleChange = (field: keyof RegistrationFormData) => 
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      setFormData(prev => ({
         ...prev,
-        [field]: ""
+        [field]: e.target.value
       }));
-    }
-  };
+      
+      if (errors[field]) {
+        setErrors(prev => ({
+          ...prev,
+          [field]: undefined
+        }));
+      }
+    };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (isValid()) {
-      onSubmit(formData);
+      // Убираем confirmPassword перед отправкой
+      const { confirmPassword, ...dataToSubmit } = formData;
+      onSubmit(dataToSubmit);
     }
   };
 
@@ -112,7 +109,35 @@ export default function RegistrationForm({onSubmit}: FormProps) {
       <form onSubmit={handleSubmit} className={styles.form}>
         <div className={styles.formGroup}>
           <label className={styles.label}>
-            Имя:
+            Логин*:
+            <input 
+              type="text" 
+              value={formData.login} 
+              onChange={handleChange('login')}
+              className={styles.input}
+              placeholder="Придумайте логин"
+            />
+          </label>
+          {errors.login && <div className={styles.error}>{errors.login}</div>}
+        </div>
+
+        <div className={styles.formGroup}>
+          <label className={styles.label}>
+            Email*:
+            <input 
+              type="email" 
+              value={formData.email} 
+              onChange={handleChange('email')}
+              className={styles.input}
+              placeholder="Введите ваш email"
+            />
+          </label>
+          {errors.email && <div className={styles.error}>{errors.email}</div>}
+        </div>
+
+        <div className={styles.formGroup}>
+          <label className={styles.label}>
+            Имя*:
             <input 
               type="text" 
               value={formData.name} 
@@ -126,20 +151,6 @@ export default function RegistrationForm({onSubmit}: FormProps) {
 
         <div className={styles.formGroup}>
           <label className={styles.label}>
-            Email:
-            <input 
-              type="email" 
-              value={formData.email} 
-              onChange={handleChange('email')}
-              className={styles.input}
-              placeholder="example@mail.ru"
-            />
-          </label>
-          {errors.email && <div className={styles.error}>{errors.email}</div>}
-        </div>
-
-        <div className={styles.formGroup}>
-          <label className={styles.label}>
             Телефон:
             <input 
               type="tel" 
@@ -149,35 +160,34 @@ export default function RegistrationForm({onSubmit}: FormProps) {
               placeholder="+7 (999) 123-45-67"
             />
           </label>
-          {errors.phone && <div className={styles.error}>{errors.phone}</div>}
         </div>
 
         <div className={styles.formGroup}>
           <label className={styles.label}>
-            Логин:
-            <input 
-              type="text" 
-              value={formData.login} 
-              onChange={handleChange('login')}
-              className={styles.input}
-              placeholder="Введите логин (только латинские буквы и цифры)"
-            />
-          </label>
-          {errors.login && <div className={styles.error}>{errors.login}</div>}
-        </div>
-
-        <div className={styles.formGroup}>
-          <label className={styles.label}>
-            Пароль:
+            Пароль*:
             <input 
               type="password" 
               value={formData.password} 
               onChange={handleChange('password')}
               className={styles.input}
-              placeholder="Минимум 6 символов"
+              placeholder="Придумайте пароль (мин. 6 символов)"
             />
           </label>
           {errors.password && <div className={styles.error}>{errors.password}</div>}
+        </div>
+
+        <div className={styles.formGroup}>
+          <label className={styles.label}>
+            Повторите пароль*:
+            <input 
+              type="password" 
+              value={formData.confirmPassword} 
+              onChange={handleChange('confirmPassword')}
+              className={styles.input}
+              placeholder="Повторите пароль"
+            />
+          </label>
+          {errors.confirmPassword && <div className={styles.error}>{errors.confirmPassword}</div>}
         </div>
 
         <button type="submit" className={styles.submitButton}>
@@ -186,4 +196,6 @@ export default function RegistrationForm({onSubmit}: FormProps) {
       </form>
     </div>
   );
-}
+};
+
+export default RegistrationForm;

@@ -1,5 +1,7 @@
+// db/index.js
 const sqlite3 = require('sqlite3');
 const { open } = require('sqlite');
+const md5 = require('md5');
 
 let db;
 
@@ -7,9 +9,9 @@ const initDb = async () => {
     // открываем базу данных
     if (!db) {
         db = await open({
-            filename: 'massajsalon.db',
+            filename: 'harmonyspa.db',
             driver: sqlite3.Database
-        })
+        });
     }
 
     // Таблица пользователей
@@ -21,6 +23,7 @@ const initDb = async () => {
             name TEXT,
             email TEXT,
             phone TEXT,
+            role TEXT DEFAULT 'client',
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP
         )`);
 
@@ -115,7 +118,52 @@ const initDb = async () => {
             UNIQUE(user_id, course_id)
         )`);
 
-    console.log(' Все таблицы созданы успешно');
+    // Добавляем администратора по умолчанию
+    try {
+        const adminExists = await db.get(
+            "SELECT id FROM users WHERE login = 'admin@harmonyspa.ru'"
+        );
+        
+        if (!adminExists) {
+            await db.run(
+                `INSERT INTO users (login, password, name, email, role) 
+                 VALUES (?, ?, ?, ?, ?)`,
+                'admin@harmonyspa.ru', 
+                md5('Admin123!'), 
+                'Администратор', 
+                'admin@harmonyspa.ru', 
+                'admin'
+            );
+            console.log('👑 Администратор создан: admin@harmonyspa.ru / Admin123!');
+        }
+        
+        // Добавляем тестовых пользователей
+        const testUsers = [
+            ['client@harmonyspa.ru', 'Client123!', 'Иван Иванов', 'client@harmonyspa.ru', 'client'],
+            ['manager@harmonyspa.ru', 'Manager123!', 'Петр Петров', 'manager@harmonyspa.ru', 'manager']
+        ];
+        
+        for (const [login, password, name, email, role] of testUsers) {
+            const userExists = await db.get(
+                "SELECT id FROM users WHERE login = ?",
+                login
+            );
+            
+            if (!userExists) {
+                await db.run(
+                    `INSERT INTO users (login, password, name, email, role) 
+                     VALUES (?, ?, ?, ?, ?)`,
+                    login, md5(password), name, email, role
+                );
+                console.log(`👤 Тестовый пользователь создан: ${login} / ${password}`);
+            }
+        }
+        
+    } catch (error) {
+        console.error('Ошибка при создании тестовых пользователей:', error);
+    }
+
+    console.log('✅ Все таблицы созданы успешно');
 };
 
 const getDb = () => db;
@@ -123,4 +171,4 @@ const getDb = () => db;
 module.exports = {
     initDb,
     getDb
-}
+};
